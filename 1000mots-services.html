@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="ht">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1000 Mots Services – Livrezon USA → Ayiti</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --purple: #6B21A8;
+    --purple-light: #9333EA;
+    --purple-glow: #A855F7;
+    --blue: #1E40AF;
+    --blue-light: #3B82F6;
+    --blue-glow: #60A5FA;
+    --dark: #0A0614;
+    --dark2: #110922;
+    --card-bg: rgba(107,33,168,0.08);
+    --text: #F3E8FF;
+    --muted: #C4B5FD;
+    --white: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--dark);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* Background mesh */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 10% 10%, rgba(107,33,168,0.35) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 50% at 90% 80%, rgba(30,64,175,0.3) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 40% at 50% 50%, rgba(168,85,247,0.08) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 5vw;
+    background: rgba(10,6,20,0.7);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(168,85,247,0.15);
+  }
+
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.3rem;
+    color: var(--white);
+    letter-spacing: -0.5px;
+  }
+
+  .logo span {
+    color: var(--purple-glow);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--white); }
+
+  .nav-cta {
+    background: linear-gradient(135deg, var(--purple), var(--blue));
+    color: white !important;
+    padding: 0.5rem 1.3rem;
+    border-radius: 50px;
+    font-weight: 600 !important;
+    transition: opacity 0.2s !important;
+  }
+  .nav-cta:hover { opacity: 0.85; }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 8rem 5vw 4rem;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(168,85,247,0.15);
+    border: 1px solid rgba(168,85,247,0.3);
+    border-radius: 50px;
+    padding: 0.4rem 1rem;
+    font-size: 0.82rem;
+    color: var(--purple-glow);
+    margin-bottom: 2rem;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .hero-badge .dot {
+    width: 7px; height: 7px;
+    background: var(--purple-glow);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -2px;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.7s 0.1s ease both;
+  }
+
+  h1 .accent {
+    background: linear-gradient(135deg, var(--purple-glow), var(--blue-glow));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-sub {
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    color: var(--muted);
+    max-width: 560px;
+    line-height: 1.7;
+    margin-bottom: 2.5rem;
+    animation: fadeUp 0.7s 0.2s ease both;
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: fadeUp 0.7s 0.3s ease both;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--purple), var(--blue-light));
+    color: white;
+    padding: 0.9rem 2rem;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 0 30px rgba(107,33,168,0.4);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 50px rgba(107,33,168,0.6);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--muted);
+    padding: 0.9rem 2rem;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 500;
+    text-decoration: none;
+    border: 1px solid rgba(168,85,247,0.3);
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-secondary:hover {
+    border-color: var(--purple-glow);
+    color: var(--white);
+  }
+
+  /* ROUTE BANNER */
+  .route-banner {
+    position: relative;
+    z-index: 1;
+    margin: 0 5vw 4rem;
+    background: linear-gradient(135deg, rgba(107,33,168,0.2), rgba(30,64,175,0.2));
+    border: 1px solid rgba(168,85,247,0.2);
+    border-radius: 20px;
+    padding: 2rem 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+    animation: fadeUp 0.7s 0.4s ease both;
+  }
+
+  .route-city {
+    text-align: center;
+  }
+
+  .route-city .flag { font-size: 2.5rem; margin-bottom: 0.3rem; }
+  .route-city .city-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--white);
+  }
+  .route-city .city-sub { font-size: 0.82rem; color: var(--muted); }
+
+  .route-arrow {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+  }
+
+  .arrow-line {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--purple-glow);
+    font-size: 1.5rem;
+  }
+
+  .arrow-dashes {
+    display: flex;
+    gap: 4px;
+  }
+  .arrow-dashes span {
+    width: 20px; height: 2px;
+    background: linear-gradient(90deg, var(--purple-glow), var(--blue-glow));
+    border-radius: 2px;
+    animation: dash 1.5s infinite;
+  }
+  .arrow-dashes span:nth-child(2) { animation-delay: 0.2s; }
+  .arrow-dashes span:nth-child(3) { animation-delay: 0.4s; }
+
+  @keyframes dash {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+  }
+
+  .route-label {
+    font-size: 0.78rem;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  /* STATS */
+  .stats {
+    position: relative; z-index: 1;
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    flex-wrap: wrap;
+    padding: 0 5vw 5rem;
+    animation: fadeUp 0.7s 0.5s ease both;
+  }
+
+  .stat {
+    text-align: center;
+  }
+
+  .stat-number {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.5rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--purple-glow), var(--blue-glow));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .stat-label {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-top: 0.2rem;
+  }
+
+  /* SERVICES */
+  .section {
+    position: relative; z-index: 1;
+    padding: 5rem 5vw;
+  }
+
+  .section-tag {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--purple-glow);
+    margin-bottom: 0.8rem;
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin-bottom: 1rem;
+    color: var(--white);
+  }
+
+  .section-sub {
+    color: var(--muted);
+    max-width: 500px;
+    line-height: 1.7;
+    margin-bottom: 3rem;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .service-card {
+    background: var(--card-bg);
+    border: 1px solid rgba(168,85,247,0.15);
+    border-radius: 16px;
+    padding: 2rem;
+    transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--purple), var(--blue-light));
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .service-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(168,85,247,0.35);
+    box-shadow: 0 20px 50px rgba(107,33,168,0.2);
+  }
+
+  .service-card:hover::before { opacity: 1; }
+
+  .service-icon {
+    font-size: 2.2rem;
+    margin-bottom: 1rem;
+  }
+
+  .service-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 0.5rem;
+  }
+
+  .service-desc {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* HOW IT WORKS */
+  .steps {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    max-width: 700px;
+  }
+
+  .step {
+    display: flex;
+    gap: 2rem;
+    position: relative;
+  }
+
+  .step-left {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .step-num {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--purple), var(--blue));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1rem;
+    color: white;
+    flex-shrink: 0;
+    box-shadow: 0 0 20px rgba(107,33,168,0.4);
+  }
+
+  .step-line {
+    width: 2px;
+    flex: 1;
+    background: linear-gradient(180deg, rgba(168,85,247,0.4), rgba(59,130,246,0.1));
+    margin: 4px 0;
+    min-height: 40px;
+  }
+
+  .step:last-child .step-line { display: none; }
+
+  .step-content {
+    padding-bottom: 2.5rem;
+  }
+
+  .step-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 0.4rem;
+  }
+
+  .step-desc {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* CONTACT */
+  .contact-section {
+    position: relative; z-index: 1;
+    padding: 5rem 5vw;
+  }
+
+  .contact-box {
+    background: linear-gradient(135deg, rgba(107,33,168,0.25), rgba(30,64,175,0.2));
+    border: 1px solid rgba(168,85,247,0.25);
+    border-radius: 24px;
+    padding: 3rem 4rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+  }
+
+  .contact-info h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin-bottom: 1rem;
+    color: var(--white);
+  }
+
+  .contact-info p {
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-bottom: 0.8rem;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+
+  .contact-item .icon {
+    width: 36px; height: 36px;
+    background: rgba(168,85,247,0.15);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .form-group label {
+    font-size: 0.82rem;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    background: rgba(168,85,247,0.08);
+    border: 1px solid rgba(168,85,247,0.2);
+    border-radius: 10px;
+    padding: 0.75rem 1rem;
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--purple-glow);
+  }
+
+  .form-group textarea { resize: vertical; min-height: 90px; }
+
+  .form-group select option { background: #1a0a2e; }
+
+  /* FOOTER */
+  footer {
+    position: relative; z-index: 1;
+    border-top: 1px solid rgba(168,85,247,0.1);
+    padding: 2rem 5vw;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  footer .logo { font-size: 1.1rem; }
+
+  footer p {
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 1.5rem;
+  }
+
+  .footer-links a {
+    font-size: 0.82rem;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--white); }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .contact-box { grid-template-columns: 1fr; padding: 2rem; }
+    .form-row { grid-template-columns: 1fr; }
+    .route-banner { padding: 1.5rem; }
+    .stats { gap: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">1000 <span>Mots</span> Services</div>
+  <ul class="nav-links">
+    <li><a href="#services">Sèvis</a></li>
+    <li><a href="#koman">Koman sa mache</a></li>
+    <li><a href="#contact">Kontakte nou</a></li>
+    <li><a href="#contact" class="nav-cta">Voye Kolis Ou</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">
+    <span class="dot"></span>
+    Livrezon Rapid & Serye – USA → Ayiti
+  </div>
+  <h1>Nou Voye<br>Kolis Ou Ale<br><span class="accent">Ayiti</span> Avèk Konfyans</h1>
+  <p class="hero-sub">1000 Mots Services konekte w ak fanmi w ak zanmi w nan Ayiti. Livrezon rapid, san pwoblèm, depi Etazini.</p>
+  <div class="hero-btns">
+    <a href="#contact" class="btn-primary">🚀 Voye Yon Kolis</a>
+    <a href="#services" class="btn-secondary">Wè Sèvis Nou Yo</a>
+  </div>
+</section>
+
+<!-- ROUTE BANNER -->
+<div class="route-banner">
+  <div class="route-city">
+    <div class="flag">🇺🇸</div>
+    <div class="city-name">Etazini</div>
+    <div class="city-sub">New York • Miami • Boston</div>
+  </div>
+  <div class="route-arrow">
+    <div class="arrow-line">
+      <div class="arrow-dashes">
+        <span></span><span></span><span></span>
+      </div>
+      ✈️
+      <div class="arrow-dashes">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+    <div class="route-label">Livrezon rapide</div>
+  </div>
+  <div class="route-city">
+    <div class="flag">🇭🇹</div>
+    <div class="city-name">Ayiti</div>
+    <div class="city-sub">Pòtoprens • Pwovens</div>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat">
+    <div class="stat-number">500+</div>
+    <div class="stat-label">Kolis livré</div>
+  </div>
+  <div class="stat">
+    <div class="stat-number">100%</div>
+    <div class="stat-label">Klient satisfè</div>
+  </div>
+  <div class="stat">
+    <div class="stat-number">7-14j</div>
+    <div class="stat-label">Delè livrezon</div>
+  </div>
+  <div class="stat">
+    <div class="stat-number">24/7</div>
+    <div class="stat-label">Sèvis kliyan</div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="section" id="services">
+  <div class="section-tag">Sèvis Nou Yo</div>
+  <h2 class="section-title">Sa Nou Kapab<br>Fè Pou Ou</h2>
+  <p class="section-sub">Nou pran swen tout kalite kolis, depi Etazini rive Ayiti, ak sekirite ak swen.</p>
+
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">📦</div>
+      <div class="service-title">Livrezon Kolis</div>
+      <div class="service-desc">Voye nenpòt kolis bay fanmi w nan Ayiti. Nou jere tout formalite yo pou ou.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🛍️</div>
+      <div class="service-title">Achte & Voye</div>
+      <div class="service-desc">Ou wè yon pwodui sou Amazon oswa nan magazen? Nou achte l epi voye l pou ou.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">💊</div>
+      <div class="service-title">Medikaman & Swen</div>
+      <div class="service-desc">Voye medikaman ak pwodui swen pou fanmi w. Nou asire tout pwodui rive an bon kondisyon.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">👗</div>
+      <div class="service-title">Rad & Elektwònik</div>
+      <div class="service-desc">Rad, chosèt, telefòn, tablèt — nou voye tout kalite pwodui lakay ou an Ayiti.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🏪</div>
+      <div class="service-title">Sèvis Adres</div>
+      <div class="service-desc">Ou pa gen adres Etazini? Nou ba ou yon adres pou resevwa kolis ou nan Etazini.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📱</div>
+      <div class="service-title">Swivi Kolis</div>
+      <div class="service-desc">Swiv kolis ou a an tan reyèl. Nou voye w notifikasyon pou chak etap.</div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section" id="koman">
+  <div class="section-tag">Pwosesis La</div>
+  <h2 class="section-title">Koman Sa Mache</h2>
+  <p class="section-sub">4 etap senp pou kolis ou rive lakay fanmi w Ayiti.</p>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-left">
+        <div class="step-num">1</div>
+        <div class="step-line"></div>
+      </div>
+      <div class="step-content">
+        <div class="step-title">Kontakte Nou</div>
+        <div class="step-desc">Rele nou oswa voye mesaj WhatsApp. Di nou sa w vle voye ak adrès destinatè a Ayiti.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-left">
+        <div class="step-num">2</div>
+        <div class="step-line"></div>
+      </div>
+      <div class="step-content">
+        <div class="step-title">Bale & Peye</div>
+        <div class="step-desc">Ou amène kolis ou ban nou oswa nou pase pran l. Ou peye frè livrezon an fasil.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-left">
+        <div class="step-num">3</div>
+        <div class="step-line"></div>
+      </div>
+      <div class="step-content">
+        <div class="step-title">Nou Voye Kolis La</div>
+        <div class="step-desc">Kolis ou ale nan avyon pwochen an. Ou resevwa yon nimewo swivi pou w ka suiv li.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-left">
+        <div class="step-num">4</div>
+        <div class="step-line"></div>
+      </div>
+      <div class="step-content">
+        <div class="step-title">Livrezon Lakay</div>
+        <div class="step-desc">Fanmi w resevwa kolis la nan men yo. Nou konfime livrezon an avèk ou.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="contact-box">
+    <div class="contact-info">
+      <h2>Kontakte Nou Jodi a</h2>
+      <p>Nou la pou reponn tout kesyon w yo. Ekri nou oswa rele nou dirèkteman.</p>
+      <div class="contact-item">
+        <div class="icon">📱</div>
+        <span>WhatsApp: +1 (xxx) xxx-xxxx</span>
+      </div>
+      <div class="contact-item">
+        <div class="icon">✉️</div>
+        <span>info@1000motsservices.com</span>
+      </div>
+      <div class="contact-item">
+        <div class="icon">📍</div>
+        <span>Etazini → Ayiti</span>
+      </div>
+      <div class="contact-item">
+        <div class="icon">🕐</div>
+        <span>Lendi – Samdi: 8am – 8pm</span>
+      </div>
+    </div>
+
+    <div class="contact-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Non Ou</label>
+          <input type="text" placeholder="Jean Pierre">
+        </div>
+        <div class="form-group">
+          <label>Telefòn / WhatsApp</label>
+          <input type="tel" placeholder="+1 (xxx) xxx-xxxx">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Kalite Kolis</label>
+        <select>
+          <option value="">Chwazi yon opsyon...</option>
+          <option>Rad ak afè pèsonèl</option>
+          <option>Medikaman</option>
+          <option>Elektwònik</option>
+          <option>Manje</option>
+          <option>Lòt</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Mesaj Ou</label>
+        <textarea placeholder="Di nou plis sou kolis ou a..."></textarea>
+      </div>
+      <button class="btn-primary" style="border:none; font-size:0.95rem;" onclick="alert('Mèsi! Nou pral kontakte w anvan 24 èdtan.')">
+        ✈️ Voye Demann Nan
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo">1000 <span>Mots</span> Services</div>
+  <p>© 2026 1000 Mots Services. Tout dwa rezève.</p>
+  <div class="footer-links">
+    <a href="#services">Sèvis</a>
+    <a href="#koman">Koman sa mache</a>
+    <a href="#contact">Kontakte Nou</a>
+  </div>
+</footer>
+
+</body>
+</html>
